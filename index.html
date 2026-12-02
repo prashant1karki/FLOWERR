@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anuja</title>
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --sky-top:#cfe3f5; --sky-bottom:#f6e3ec; --ground:#7a9a6b;
+  --stem:#3f7a4a; --leaf:#4f9159; --petal-a:#ec5b8a; --petal-b:#f7a0b9;
+  --petal-c:#ffd0dc; --core:#f6b933; --core-dark:#c9791a; --text:#31404f; --btn-bg:#31404f; --btn-text:#fff;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --sky-top:#141a33; --sky-bottom:#3a2a4f; --ground:#2d4a38;
+    --stem:#58a368; --leaf:#6bb77a; --petal-a:#ff6f9d; --petal-b:#ff9fbf;
+    --petal-c:#ffd6e3; --core:#ffc94a; --core-dark:#e08a1e; --text:#e9e4f2; --btn-bg:#e9e4f2; --btn-text:#141a33;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --sky-top:#141a33; --sky-bottom:#3a2a4f; --ground:#2d4a38;
+  --stem:#58a368; --leaf:#6bb77a; --petal-a:#ff6f9d; --petal-b:#ff9fbf;
+  --petal-c:#ffd6e3; --core:#ffc94a; --core-dark:#e08a1e; --text:#e9e4f2; --btn-bg:#e9e4f2; --btn-text:#141a33;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(var(--sky-top),var(--sky-bottom));color:var(--text);
+  font-family:Georgia,"Times New Roman",serif;overflow:hidden}
+svg{width:min(92vw,520px);height:auto;max-height:64vh;overflow:visible}
+.name{margin:0 0 4px;font-size:clamp(2.6rem,10vw,4.2rem);font-weight:400;font-style:italic;letter-spacing:.08em;color:var(--petal-a);line-height:1.2}
+.name span{display:inline-block;opacity:0;transform:translateY(24px) scale(.6)}
+.name.go span{animation:letter .9s cubic-bezier(.2,1.4,.4,1) forwards,bob 3s ease-in-out infinite;animation-delay:calc(3.8s + var(--i)*.15s),calc(5s + var(--i)*.15s)}
+@keyframes letter{to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.ground{fill:var(--ground)}
+.stem{fill:none;stroke:var(--stem);stroke-width:7;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420}
+.leaf{fill:var(--leaf);transform:scale(0);transform-origin:0 0}
+.head{transform:scale(0);transform-origin:0 0}
+.petal{transform:scale(0);transform-origin:0 0}
+.core{transform:scale(0);transform-origin:0 0}
+.dot{fill:var(--core-dark)}
+.plant{transform-origin:260px 470px}
+.go .stem{animation:grow 2s ease-out forwards}
+.go .leaf{animation:pop .9s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:var(--d)}
+.go .head{animation:pop 1s cubic-bezier(.2,1.3,.4,1) 1.9s forwards}
+.go .petal{animation:pop 1.1s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:var(--d)}
+.go .core{animation:pop .8s cubic-bezier(.2,1.5,.4,1) 3.2s forwards}
+.go .plant{animation:sway 5s ease-in-out 4.2s infinite}
+.pollen{fill:var(--core);opacity:0}
+.go .pollen{animation:float 4s ease-out infinite;animation-delay:var(--d)}
+@keyframes grow{to{stroke-dashoffset:0}}
+@keyframes pop{to{transform:scale(1)}}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes float{0%{opacity:0;transform:translate(0,0)}20%{opacity:.9}100%{opacity:0;transform:translate(var(--x),-120px)}}
+button{margin-top:8px;padding:10px 22px;border:0;border-radius:999px;background:var(--btn-bg);color:var(--btn-text);
+  font:inherit;font-size:1rem;cursor:pointer}
+button:focus-visible{outline:3px solid var(--petal-a);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  .name.go span{animation-duration:.01s;animation-delay:0s;animation-iteration-count:1}
+  .go .stem,.go .leaf,.go .head,.go .petal,.go .core,.go .plant,.go .pollen{animation-duration:.01s;animation-delay:0s;animation-iteration-count:1}
+}
+</style>
+</head>
+<body>
+<h1 class="name" id="name" aria-label="Anuja"><span style="--i:0" aria-hidden="true">A</span><span style="--i:1" aria-hidden="true">n</span><span style="--i:2" aria-hidden="true">u</span><span style="--i:3" aria-hidden="true">j</span><span style="--i:4" aria-hidden="true">a</span></h1>
+<svg id="scene" viewBox="0 0 520 520" role="img" aria-label="A pink flower growing and blooming">
+  <ellipse class="ground" cx="260" cy="488" rx="200" ry="22"/>
+  <g class="plant">
+    <path class="stem" d="M260 478 C 250 400 275 330 260 230"/>
+    <g transform="translate(257 400)"><path class="leaf" style="--d:.9s" d="M0 0 C -30 -45 -80 -50 -105 -30 C -80 5 -35 15 0 0Z"/></g>
+    <g transform="translate(266 335)"><path class="leaf" style="--d:1.3s" d="M0 0 C 30 -45 80 -50 105 -30 C 80 5 35 15 0 0Z"/></g>
+    <g transform="translate(260 230)"><g class="head" id="head"></g></g>
+  </g>
+  <g id="pollen"></g>
+</svg>
+<button id="replay" type="button">Bloom again</button>
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg", head=document.getElementById("head");
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||head).appendChild(e);return e}
+  var shape="M0 0 C -34 -28 -32 -88 0 -112 C 32 -88 34 -28 0 0Z";
+  var i,r,g,p;
+  for(i=0;i<12;i++){ // outer ring
+    g=el("g",{transform:"rotate("+(i*30)+")"});
+    p=el("path",{d:shape,fill:"var(--petal-a)"},g);
+    p.setAttribute("class","petal"); p.style.setProperty("--d",(2.2+i*.07)+"s");
+  }
+  for(i=0;i<10;i++){ // middle ring
+    g=el("g",{transform:"rotate("+(i*36+18)+") scale(.72)"});
+    p=el("path",{d:shape,fill:"var(--petal-b)"},g);
+    p.setAttribute("class","petal"); p.style.setProperty("--d",(2.7+i*.07)+"s");
+  }
+  for(i=0;i<8;i++){ // inner ring
+    g=el("g",{transform:"rotate("+(i*45)+") scale(.42)"});
+    p=el("path",{d:shape,fill:"var(--petal-c)"},g);
+    p.setAttribute("class","petal"); p.style.setProperty("--d",(3.1+i*.05)+"s");
+  }
+  var core=el("g",{}); core.setAttribute("class","core");
+  el("circle",{r:17,fill:"var(--core)"},core);
+  for(i=0;i<9;i++){var a=i*40*Math.PI/180;el("circle",{cx:(9*Math.cos(a)).toFixed(1),cy:(9*Math.sin(a)).toFixed(1),r:2,class:"dot"},core)}
+  var pol=document.getElementById("pollen");
+  for(i=0;i<9;i++){
+    var c=el("circle",{cx:230+i*7,cy:225+(i%3)*8,r:2.5,class:"pollen"},pol);
+    c.style.setProperty("--d",(4+i*.5)+"s"); c.style.setProperty("--x",((i%2?1:-1)*(14+i*4))+"px");
+  }
+  var svg=document.getElementById("scene");
+  var nm=document.getElementById("name");
+  function play(){svg.classList.remove("go");nm.classList.remove("go");void svg.getBoundingClientRect();svg.classList.add("go");nm.classList.add("go")}
+  document.getElementById("replay").addEventListener("click",play);
+  play();
+})();
+</script>
+</body>
+</html>
+r
